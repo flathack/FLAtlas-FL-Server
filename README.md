@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/Version-0.3.0-00d5ff?style=for-the-badge">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/Version-0.4.0-00d5ff?style=for-the-badge">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-Service%20%2B%20Console-0078D4?style=for-the-badge&logo=windows&logoColor=white">
   <img alt="Freelancer" src="https://img.shields.io/badge/Freelancer-Multiplayer-00A3FF?style=for-the-badge">
   <img alt="Web administration" src="https://img.shields.io/badge/Web-Administration-7B61FF?style=for-the-badge">
@@ -70,6 +70,7 @@ in a console window.
 | **Map** | Universe and systems with the players online; administrators drag players to a base or a free spot |
 | **Messages** | To everyone, a system or a player, chat history, server message, announcements, team messages |
 | **Console** | Run administration commands, list of all commands |
+| **Discord** | Messages in a Discord channel per server: online, stopped, crashed, kills, players joining and leaving, anti-cheat (**Settings > Discord**). With a bot of your own, the game chat and a channel are connected in both directions |
 | **Server log, change history** | What the server reports and who changed what |
 | **Players online** | Location, ship, credits, game role, ping and packet loss; message, disconnect, ban |
 | **Accounts** | Search, ban, notes, game role, reset to an earlier state, delete |
@@ -161,8 +162,11 @@ Under **Game mechanics** you switch these rules on or off for each server:
   folder. The servers have no interface of their own and only answer the administration on this PC.
 - A restart from the administration first warns the players and waits 60 seconds; grace period and message
   are set per server under **Settings > Restart**. While it waits, the button becomes Force restart, which restarts at once.
+  Planned restarts, for example daily at 05:00 or only on some days, are set there too.
 - The server of older versions is called `main` and keeps the folder `data`; new servers live in
-  `data\instances\<id>`. A crashed server is restarted, at most three times in ten minutes.
+  `data\instances\<id>`. A server that crashes or hangs for a minute is restarted, at
+  most three times in ten minutes. Every crash leaves a report on the **Server** page: what happened, in which
+  module, a memory dump and the last lines of the server log. It can contain player data, so mind whom you give it to.
 - Each server can read its game data from its own Freelancer installation, for example a copy with a mod.
 - The game only lists servers whose version matches its own `Freelancer.exe`. Mods use that, so each server
   can announce a game version such as `1.0.1223.11`.

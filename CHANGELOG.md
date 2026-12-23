@@ -4,6 +4,37 @@ All notable changes to FLAtlas Server. Each release has one section `## v<versio
 `tools/make-release.ps1` takes that section as the notes of the GitHub release, and the web
 administration shows this file under **Updates > Changelogs**.
 
+## v0.4.0 - 2026-12-23
+
+### Added
+- Hanging servers are noticed: a server that shows no sign of life for 60 seconds is ended and
+  restarted, counted like a crash. The server list shows for how long a server has not responded.
+- Crash reports: a crash, a hang or a sudden end of a server leaves a report with the time, the
+  exception, the module it happened in, the plugins, a minidump and the end of the server log. The
+  administration writes one when it crashes itself. Administrators see, download and delete the
+  reports on the **Server** page.
+- Planned restarts at set times and on chosen days, per server under **Settings > Planned
+  restarts**, in the time of the server PC. With players online the grace period starts early
+  enough for the restart to fall on the planned time.
+- Discord messages through a webhook, per server under **Settings > Discord**: server online,
+  stopped, restarting or crashed, kills and deaths, players joining and leaving, and anti-cheat
+  reports, each switchable. The last two are off by default.
+- Chat bridge between the game and a Discord channel, under **Settings > Chat with Discord**. It
+  needs a Discord bot of your own with Message Content Intent. Universe chat and, switchable,
+  star system chat go to Discord; private and group messages never do. Messages from Discord
+  reach all players marked with `[Discord]` and cannot run commands.
+- The webhook address and the bot token are stored unencrypted in `data\manager\discord.json`.
+  They appear in no log and not in the change history; keep the `data` folder to yourself.
+
+### Fixed
+- A plugin that crashed while it held the server lock froze the whole server.
+- Switching a plugin on or off no longer shows as done when saving failed, and a damaged
+  `plugins.json` is reported in the log.
+- `add_cargo` for plugins refuses cargo that does not fit into the hold, as documented.
+- FLHook compatibility layer: `GFGoodBuy` hooks get the right client id, large `AddCash` and
+  `RemoveCash` amounts keep their sign, all listeners of a communicator are called, `LoadSettings`
+  hooks of the Before step run, and only real `.dll` files are loaded.
+
 ## v0.3.0 - 2026-11-25
 
 ### Added

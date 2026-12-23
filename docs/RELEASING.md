@@ -159,6 +159,8 @@ alles außer der Oberfläche. Jede Version hat genau einen Abschnitt, die neuest
    ```powershell
    gh release create v0.2.0 dist\FLAtlas-Server-v0.2.0-win-x86.zip dist\FLAtlas-Server-v0.2.0-win-x86.zip.sha256 dist\FLAtlas-Server-v0.2.0-linux-x86.tar.gz dist\FLAtlas-Server-v0.2.0-linux-x86.tar.gz.sha256 --repo flathack/FLAtlas-FL-Server --title "FLAtlas Server v0.2.0" --notes-file dist\notes-v0.2.0.md
    ```
+6. Die `.pdb`-Dateien aus `bin` und `bin\plugins` zu dieser Version aufheben (nicht veröffentlichen). Nur mit den
+   `.pdb` genau dieses Baus zeigen Visual Studio und WinDbg in den Speicherabbildern der Absturzberichte Funktionen und Zeilen.
 
 Das Paket entsteht lokal, nicht auf GitHub Actions: Der Bau braucht ein installiertes Freelancer.
 

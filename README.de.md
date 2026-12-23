@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/Version-0.3.0-00d5ff?style=for-the-badge">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/Version-0.4.0-00d5ff?style=for-the-badge">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-Dienst%20%2B%20Konsole-0078D4?style=for-the-badge&logo=windows&logoColor=white">
   <img alt="Freelancer" src="https://img.shields.io/badge/Freelancer-Multiplayer-00A3FF?style=for-the-badge">
   <img alt="Web-Verwaltung" src="https://img.shields.io/badge/Web-Verwaltung-7B61FF?style=for-the-badge">
@@ -73,6 +73,7 @@ startet und betreut mehrere Spielserver auf einem PC, als Windows-Dienst oder in
 | **Karte** | Universum und Systeme mit den Online-Spielern; Administratoren ziehen Spieler auf eine Basis oder eine freie Stelle |
 | **Nachrichten** | An alle, ein System oder einen Spieler, Chatverlauf, Servernachricht, Ankündigungen, Team-Nachrichten |
 | **Konsole** | Verwaltungsbefehle ausführen, Übersicht aller Befehle |
+| **Discord** | Meldungen pro Server in einem Discord-Kanal: online, gestoppt, abgestürzt, Abschüsse, Spieler kommen und gehen, Anti-Cheat (**Einstellungen > Discord**). Mit einem eigenen Bot sind Spielchat und ein Kanal in beide Richtungen verbunden |
 | **Serverprotokoll, Änderungsverlauf** | Was der Server meldet und wer was geändert hat |
 | **Spieler online** | Ort, Schiff, Guthaben, Spielrolle, Ping und Paketverlust; Nachricht, Trennen, Sperren |
 | **Konten** | Suchen, sperren, Notizen, Spielrolle, auf einen früheren Stand zurücksetzen, löschen |
@@ -165,8 +166,12 @@ Unter **Spielmechaniken** schaltest du diese Regeln pro Server ein und aus:
   Datenordner. Die Server haben keine eigene Oberfläche und antworten nur der Verwaltung auf diesem PC.
 - Ein Neustart aus der Verwaltung warnt zuerst die Spieler und wartet 60 Sekunden; Wartezeit und Nachricht
   stellst du pro Server unter **Einstellungen > Neu starten** ein. Während der Wartezeit wird der Knopf zu „Sofort neu starten“, der ohne Wartezeit neu startet.
+  Dort stellst du auch geplante Neustarts ein, zum Beispiel täglich um 05:00 oder nur an bestimmten Tagen.
 - Der Server früherer Versionen heißt `main` und behält den Ordner `data`; neue Server liegen unter
-  `data\instances\<kennung>`. Stürzt ein Server ab, startet die Verwaltung ihn neu, höchstens dreimal in zehn Minuten.
+  `data\instances\<kennung>`. Stürzt ein Server ab oder hängt er eine Minute lang, startet die
+  Verwaltung ihn neu, höchstens dreimal in zehn Minuten. Jeder Absturz hinterlässt auf der Seite **Server** einen
+  Bericht: was passiert ist, in welchem Modul, ein Speicherabbild und die letzten Zeilen des Serverprotokolls. Er kann
+  Spielerdaten enthalten, gib ihn also nicht jedem.
 - Jeder Server kann seine Spieldaten aus einer eigenen Freelancer-Installation lesen, zum Beispiel einer Kopie mit Mod.
 - Das Spiel zeigt nur Server, deren Version zur eigenen `Freelancer.exe` passt. Mods nutzen das, deshalb
   meldet jeder Server eine einstellbare Spielversion wie `1.0.1223.11`.
